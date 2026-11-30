@@ -1,5 +1,11 @@
 {
   "yard": "medina",
-  "trailers": [],
-  "timestamp": 1796047564339
+  "trailers": [
+    {
+      "id": "5627642",
+      "lat": 41.14741,
+      "lng": -81.89736
+    }
+  ],
+  "timestamp": 1796059578757
 }
