@@ -1151,20 +1151,6 @@
   ],
   "departed": [
     {
-      "id": "5613015",
-      "mtsn": "SHB7BLAG222059141",
-      "lastLat": 41.03222,
-      "lastLng": -81.86412,
-      "lastSeen": "2026-11-25T15:00:46.0485074Z",
-      "missedCycles": 1,
-      "fleetStatus": "On_x0020_Rent",
-      "onRent": true,
-      "offRentStatus": "Available",
-      "reservedCustomerName": "",
-      "outOfServiceReason": "",
-      "customerName": "Goodyear Commercial Tire and Service Center #070"
-    },
-    {
       "id": "5627594",
       "mtsn": "SHB7BLAG223981757",
       "lastLat": 41.03276,
@@ -2527,8 +2513,12 @@
     {
       "id": "5626361",
       "ignoredAt": "2026-11-30T14:07:57.476Z"
+    },
+    {
+      "id": "5613015",
+      "ignoredAt": "2026-11-30T14:07:58.505Z"
     }
   ],
-  "timestamp": 1796047677478,
-  "lastModified": "2026-11-30T14:07:57.478Z"
+  "timestamp": 1796047678506,
+  "lastModified": "2026-11-30T14:07:58.506Z"
 }
