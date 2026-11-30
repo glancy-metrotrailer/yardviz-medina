@@ -2144,22 +2144,6 @@
   ],
   "departed": [
     {
-      "id": "5522128",
-      "mtsn": "SHB7BLAG222773585",
-      "lastLat": 41.14838,
-      "lastLng": -81.89832,
-      "lastSeen": "2026-11-26T02:46:03.2383240Z",
-      "missedCycles": 1
-    },
-    {
-      "id": "MTRZ625105",
-      "mtsn": "SHB7BJBL231902137",
-      "lastLat": 41.14732,
-      "lastLng": -81.89807,
-      "lastSeen": "2026-11-26T16:46:00.9385842Z",
-      "missedCycles": 1
-    },
-    {
       "id": "5320389",
       "mtsn": "SHB7BLAG224284230",
       "lastLat": 41.14853,
@@ -4090,6 +4074,6 @@
       "ignoredAt": "2026-11-25T14:14:18.514Z"
     }
   ],
-  "timestamp": 1796045825385,
-  "lastModified": "2026-11-30T13:37:05.385Z"
+  "timestamp": 1796045827837,
+  "lastModified": "2026-11-30T13:37:07.837Z"
 }
