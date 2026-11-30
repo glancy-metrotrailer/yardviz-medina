@@ -2144,14 +2144,6 @@
   ],
   "departed": [
     {
-      "id": "5522126",
-      "mtsn": "SHB7BLAG224284324",
-      "lastLat": 41.14736,
-      "lastLng": -81.8969,
-      "lastSeen": "2026-11-26T22:46:00.4881049Z",
-      "missedCycles": 1
-    },
-    {
       "id": "531955C",
       "mtsn": "SHB7BLAG223878852",
       "lastLat": 41.14808,
@@ -4050,6 +4042,6 @@
       "ignoredAt": "2026-11-25T14:14:18.514Z"
     }
   ],
-  "timestamp": 1796045833609,
-  "lastModified": "2026-11-30T13:37:13.609Z"
+  "timestamp": 1796045835096,
+  "lastModified": "2026-11-30T13:37:15.096Z"
 }
