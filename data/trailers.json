@@ -2144,14 +2144,6 @@
   ],
   "departed": [
     {
-      "id": "530879",
-      "mtsn": "SHB7BLAG224486208",
-      "lastLat": 41.14621,
-      "lastLng": -81.89211,
-      "lastSeen": "2026-11-26T19:45:48.7307595Z",
-      "missedCycles": 1
-    },
-    {
       "id": "5323716",
       "mtsn": "SVE5CLAG222740875",
       "lastLat": 41.14817,
@@ -4066,6 +4058,6 @@
       "ignoredAt": "2026-11-25T14:14:18.514Z"
     }
   ],
-  "timestamp": 1796045830292,
-  "lastModified": "2026-11-30T13:37:10.292Z"
+  "timestamp": 1796045832069,
+  "lastModified": "2026-11-30T13:37:12.069Z"
 }
