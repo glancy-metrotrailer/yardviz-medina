@@ -1151,34 +1151,6 @@
   ],
   "departed": [
     {
-      "id": "5626361",
-      "mtsn": "SHB7BLAG224183766",
-      "lastLat": 41.03169,
-      "lastLng": -81.86333,
-      "lastSeen": "2026-11-23T14:00:42.4012481Z",
-      "missedCycles": 1,
-      "fleetStatus": "On_x0020_Rent",
-      "onRent": true,
-      "offRentStatus": "Available",
-      "reservedCustomerName": "",
-      "outOfServiceReason": "",
-      "customerName": "Highway Trucking, LLC"
-    },
-    {
-      "id": "5627573",
-      "mtsn": "SHB7BLAG223880635",
-      "lastLat": 41.03123,
-      "lastLng": -81.86546,
-      "lastSeen": "2026-11-24T18:46:12.9782259Z",
-      "missedCycles": 1,
-      "fleetStatus": "Available",
-      "onRent": false,
-      "offRentStatus": "Available",
-      "reservedCustomerName": "",
-      "outOfServiceReason": "",
-      "customerName": ""
-    },
-    {
       "id": "5309607",
       "mtsn": "SHB7BLAG222162029",
       "lastLat": 41.03138,
@@ -2707,6 +2679,6 @@
       "ignoredAt": "2026-11-20T14:08:40.016Z"
     }
   ],
-  "timestamp": 1796047634087,
-  "lastModified": "2026-11-30T14:07:14.087Z"
+  "timestamp": 1796047643266,
+  "lastModified": "2026-11-30T14:07:23.266Z"
 }
