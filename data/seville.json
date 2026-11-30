@@ -1151,20 +1151,6 @@
   ],
   "departed": [
     {
-      "id": "534103",
-      "mtsn": "SHB7BLAG224083382",
-      "lastLat": 41.03105,
-      "lastLng": -81.86581,
-      "lastSeen": "2026-11-24T21:45:44.8733354Z",
-      "missedCycles": 1,
-      "fleetStatus": "On_x0020_Rent",
-      "onRent": true,
-      "offRentStatus": "Available",
-      "reservedCustomerName": "",
-      "outOfServiceReason": "",
-      "customerName": "Joyride Logistics, LLC"
-    },
-    {
       "id": "5306211",
       "mtsn": "SHB7BLAG222160937",
       "lastLat": 41.03183,
@@ -2651,6 +2637,6 @@
       "ignoredAt": "2026-11-20T14:08:40.016Z"
     }
   ],
-  "timestamp": 1796047648797,
-  "lastModified": "2026-11-30T14:07:28.797Z"
+  "timestamp": 1796047651194,
+  "lastModified": "2026-11-30T14:07:31.194Z"
 }
