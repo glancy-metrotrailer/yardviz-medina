@@ -1149,22 +1149,7 @@
     "T2053",
     "T2122"
   ],
-  "departed": [
-    {
-      "id": "5627594",
-      "mtsn": "SHB7BLAG223981757",
-      "lastLat": 41.03276,
-      "lastLng": -81.86439,
-      "lastSeen": "2026-11-26T11:30:50.7473563Z",
-      "missedCycles": 1,
-      "fleetStatus": "On_x0020_Rent",
-      "onRent": true,
-      "offRentStatus": "Available",
-      "reservedCustomerName": "",
-      "outOfServiceReason": "",
-      "customerName": "Uni Trans, LLC"
-    }
-  ],
+  "departed": [],
   "ignored": [
     {
       "id": "5327754",
@@ -2517,8 +2502,12 @@
     {
       "id": "5613015",
       "ignoredAt": "2026-11-30T14:07:58.505Z"
+    },
+    {
+      "id": "5627594",
+      "ignoredAt": "2026-11-30T14:08:00.896Z"
     }
   ],
-  "timestamp": 1796047679738,
-  "lastModified": "2026-11-30T14:07:59.738Z"
+  "timestamp": 1796047680897,
+  "lastModified": "2026-11-30T14:08:00.897Z"
 }
