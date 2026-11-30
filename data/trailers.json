@@ -2144,27 +2144,19 @@
   ],
   "departed": [
     {
-      "id": "5523012",
-      "mtsn": "SHB7BLAG224284243",
-      "lastLat": 41.14996,
-      "lastLng": -81.89794,
-      "lastSeen": "2026-11-30T13:31:07.9523681Z",
-      "missedCycles": 1
-    },
-    {
-      "id": "5321141",
-      "mtsn": "SHB7BLAG223981499",
-      "lastLat": 41.14894,
-      "lastLng": -81.89813,
-      "lastSeen": "2026-11-27T12:45:59.4344364Z",
-      "missedCycles": 1
-    },
-    {
       "id": "586017",
       "mtsn": "GXL5ELAG203106782",
       "lastLat": 41.14726,
       "lastLng": -81.89742,
       "lastSeen": "2026-11-28T02:31:08.7028792Z",
+      "missedCycles": 1
+    },
+    {
+      "id": "5523012",
+      "mtsn": "SHB7BLAG224284243",
+      "lastLat": 41.14996,
+      "lastLng": -81.89794,
+      "lastSeen": "2026-11-30T13:31:07.9523681Z",
       "missedCycles": 1
     }
   ],
@@ -3992,8 +3984,12 @@
     {
       "id": "7370",
       "ignoredAt": "2026-11-25T14:14:18.514Z"
+    },
+    {
+      "id": "5321141",
+      "ignoredAt": "2026-11-30T13:37:38.006Z"
     }
   ],
-  "timestamp": 1796045850173,
-  "lastModified": "2026-11-30T13:37:30.173Z"
+  "timestamp": 1796045858007,
+  "lastModified": "2026-11-30T13:37:38.007Z"
 }
