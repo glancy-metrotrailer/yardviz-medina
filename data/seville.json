@@ -1151,34 +1151,6 @@
   ],
   "departed": [
     {
-      "id": "5613015",
-      "mtsn": "SHB7BLAG222059141",
-      "lastLat": 41.03222,
-      "lastLng": -81.86412,
-      "lastSeen": "2026-11-25T15:00:46.0485074Z",
-      "missedCycles": 1,
-      "fleetStatus": "On_x0020_Rent",
-      "onRent": true,
-      "offRentStatus": "Available",
-      "reservedCustomerName": "",
-      "outOfServiceReason": "",
-      "customerName": "Goodyear Commercial Tire and Service Center #070"
-    },
-    {
-      "id": "533080",
-      "mtsn": "SHB8AJBL235034271",
-      "lastLat": 41.03137,
-      "lastLng": -81.86545,
-      "lastSeen": "2026-11-25T17:45:41.1384721Z",
-      "missedCycles": 1,
-      "fleetStatus": "On_x0020_Rent",
-      "onRent": true,
-      "offRentStatus": "Available",
-      "reservedCustomerName": "",
-      "outOfServiceReason": "",
-      "customerName": "Joyride Logistics, LLC"
-    },
-    {
       "id": "5627594",
       "mtsn": "SHB7BLAG223981757",
       "lastLat": 41.03276,
@@ -1233,6 +1205,20 @@
       "reservedCustomerName": "",
       "outOfServiceReason": "",
       "customerName": "Highway Trucking, LLC"
+    },
+    {
+      "id": "5613015",
+      "mtsn": "SHB7BLAG222059141",
+      "lastLat": 41.03222,
+      "lastLng": -81.86412,
+      "lastSeen": "2026-11-25T15:00:46.0485074Z",
+      "missedCycles": 1,
+      "fleetStatus": "On_x0020_Rent",
+      "onRent": true,
+      "offRentStatus": "Available",
+      "reservedCustomerName": "",
+      "outOfServiceReason": "",
+      "customerName": "Goodyear Commercial Tire and Service Center #070"
     }
   ],
   "ignored": [
@@ -2581,6 +2567,6 @@
       "ignoredAt": "2026-11-20T14:08:40.016Z"
     }
   ],
-  "timestamp": 1796047658268,
-  "lastModified": "2026-11-30T14:07:38.268Z"
+  "timestamp": 1796047661360,
+  "lastModified": "2026-11-30T14:07:41.360Z"
 }
