@@ -2093,14 +2093,6 @@
       "lastLng": -81.89815,
       "lastSeen": "2026-12-01T21:31:00.1012269Z",
       "missedCycles": 1
-    },
-    {
-      "id": "5624620",
-      "mtsn": "SVE5CLAG224054922",
-      "lastLat": 41.14676,
-      "lastLng": -81.8975,
-      "lastSeen": "2026-12-02T16:01:11.2071791Z",
-      "missedCycles": 1
     }
   ],
   "departing": [],
@@ -3946,7 +3938,7 @@
       "ignoredAt": "2026-12-01T19:42:20.017Z"
     }
   ],
-  "timestamp": 1796228173247,
+  "timestamp": 1796228177647,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-02T16:16:13.247Z"
+  "lastModified": "2026-12-02T16:16:17.647Z"
 }
