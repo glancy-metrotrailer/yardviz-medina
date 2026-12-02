@@ -15,6 +15,20 @@
       "updatedBy": "glancy@metrotrl.com"
     },
     {
+      "createdAt": "2026-12-02T16:13:49.365Z",
+      "createdBy": "glancy@metrotrl.com",
+      "email": "dbates@metrotrailer.com",
+      "name": "Drew Bates",
+      "role": "manager",
+      "yards": [
+        "medina",
+        "seville"
+      ],
+      "active": true,
+      "updatedAt": "2026-12-02T16:13:49.365Z",
+      "updatedBy": "glancy@metrotrl.com"
+    },
+    {
       "createdAt": "2026-12-02T16:12:51.934Z",
       "createdBy": "glancy@metrotrl.com",
       "email": "jstowe@metrotrailer.com",
