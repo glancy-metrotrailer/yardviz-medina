@@ -4211,6 +4211,10 @@ const file = event.target.files[0];
                     this.showToast('Group removal not set up for this yard', 'warning');
                     return;
                 }
+                if (result && result.pending) {
+                    this.showToast(`SkyBitz is still removing ${trailerId} from ${group}. It will drop off the trailer at the next update.`, 'info');
+                    return;
+                }
                 this.showToast(`Removed ${trailerId} from group ${group}`, 'success');
                 // reflect locally so the popup/list stop showing the group
                 const t = this.state.trailers.find(x => x.id === trailerId);
@@ -4267,6 +4271,8 @@ const file = event.target.files[0];
                 // The flow may answer e.g. "Trailer already exists in inventory"
                 if (result && result.success === false) {
                     this.showToast(result.message || `${trailerId} already in inventory`, 'warning');
+                } else if (result && result.pending) {
+                    this.showToast(`✓ ${trailerId} checked in. Excel is still updating in the background.`, 'success');
                 } else if (result && result.skipped) {
                     this.showToast(`✓ ${trailerId} checked in (Excel sync not set up for this yard)`, 'success');
                 } else {
