@@ -1,0 +1,21 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "GITHUB_TOKEN": "github_pat_... (fine-grained, Contents read/write on yardviz-medina only)",
+    "GITHUB_OWNER": "glancy-metrotrailer",
+    "GITHUB_REPO": "yardviz-medina",
+    "GITHUB_BRANCH": "main",
+    "ADMIN_EMAILS": "you@metrotrailer.com",
+    "ALLOWED_EMAIL_DOMAINS": "metrotrailer.com",
+    "DISPLAY_KEY": "a long random string for the yard TVs",
+    "FLOW_MEDINA_CHECKIN": "",
+    "FLOW_MEDINA_DROPOFF": "",
+    "FLOW_MEDINA_PICKUP": "",
+    "FLOW_MEDINA_REMOVE_GROUP": "",
+    "FLOW_SEVILLE_CHECKIN": "",
+    "FLOW_SEVILLE_DROPOFF": "",
+    "FLOW_SEVILLE_PICKUP": "",
+    "FLOW_SEVILLE_REMOVE_GROUP": ""
+  }
+}

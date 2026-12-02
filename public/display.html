@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YardViz Display</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTMiIGZpbGw9IiMwYzIzNDAiLz48dGV4dCB4PSIzMiIgeT0iMzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iSW50ZXIsIC1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjkiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIwLjUiPjx0c3BhbiBmaWxsPSIjZmZmZmZmIj5ZPC90c3Bhbj48dHNwYW4gZmlsbD0iIzAwNjZjYyI+VjwvdHNwYW4+PC90ZXh0Pjwvc3ZnPg==" />
+    <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
+    <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --metro-navy: #0c2340;
+            --metro-blue: #0066cc;
+            --metro-orange: #F7941D;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; font-family: 'Inter', -apple-system, sans-serif; }
+        #map { position: absolute; inset: 0; }
+
+        /* Header banner */
+        .display-header {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            z-index: 10;
+            background: linear-gradient(180deg, rgba(12,35,64,0.92) 0%, rgba(12,35,64,0.0) 100%);
+            padding: 1rem 1.5rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+        .display-title {
+            display: flex; align-items: center; gap: 0.75rem;
+            color: #fff;
+        }
+        .display-logo {
+            width: 40px; height: 40px; border-radius: 9px;
+            background: var(--metro-navy);
+            border: 1px solid rgba(255,255,255,0.25);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 1.1rem;
+        }
+        .display-logo .y { color: #fff; }
+        .display-logo .v { color: var(--metro-blue); }
+        .display-title h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+        .display-yard {
+            color: #fff; font-size: 1.4rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.04em;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+        }
+
+        /* Waiting / empty state */
+        .waiting {
+            position: absolute; inset: 0; z-index: 5;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            background: var(--metro-navy);
+            color: #fff; text-align: center; gap: 1rem;
+            transition: opacity 0.4s;
+        }
+        .waiting.hidden { opacity: 0; pointer-events: none; }
+        .waiting-logo {
+            width: 96px; height: 96px; border-radius: 20px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.15);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 2.5rem; margin-bottom: 0.5rem;
+        }
+        .waiting-logo .y { color: #fff; }
+        .waiting-logo .v { color: var(--metro-blue); }
+        .waiting h2 { font-size: 1.75rem; font-weight: 700; }
+        .waiting p { font-size: 1.05rem; opacity: 0.7; }
+
+        /* Trailer count pill */
+        .count-pill {
+            position: absolute; bottom: 1.25rem; left: 50%;
+            transform: translateX(-50%); z-index: 10;
+            background: rgba(12,35,64,0.9);
+            color: #fff; padding: 0.6rem 1.4rem;
+            border-radius: 999px; font-size: 1.05rem; font-weight: 600;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+            display: none;
+        }
+
+        /* Locate-style markers (matched to main app) */
+        .locate-marker-container {
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .locate-marker {
+            background: var(--metro-navy); color: white;
+            font-size: 16px; font-weight: 700;
+            padding: 8px 14px; border-radius: 8px; white-space: nowrap;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.5);
+            border: 3px solid white;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .locate-marker-pointer {
+            width: 0; height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 12px solid var(--metro-navy);
+        }
+        /* subtle pulse to draw the eye */
+        .locate-marker { animation: markerpulse 1.8s ease-in-out infinite; }
+        @keyframes markerpulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .stale-note {
+            position: absolute; top: 4.5rem; left: 50%; transform: translateX(-50%);
+            z-index: 10; background: rgba(220,38,38,0.92); color: #fff;
+            padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.9rem; font-weight: 600;
+            display: none;
+        }
+
+        .token-setup {
+            position: absolute; inset: 0; z-index: 30;
+            background: rgba(12,35,64,0.97);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .token-box {
+            background: #fff; border-radius: 14px; padding: 2rem;
+            max-width: 420px; width: 90%; text-align: center;
+        }
+        .token-box h2 { color: var(--metro-navy); margin-bottom: 0.5rem; }
+        .token-box p { color: #475569; font-size: 0.95rem; margin-bottom: 1rem; }
+        .token-box input {
+            width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1;
+            border-radius: 8px; font-size: 0.95rem; margin-bottom: 0.75rem;
+        }
+        .token-box button {
+            width: 100%; padding: 0.7rem; background: var(--metro-blue);
+            color: #fff; border: none; border-radius: 8px;
+            font-size: 1rem; font-weight: 600; cursor: pointer;
+        }
+        .token-note { font-size: 0.8rem !important; color: #94a3b8 !important; margin: 0.75rem 0 0 !important; }
+        .token-box #signInBtn { background: var(--metro-navy); }
+        .token-or { color: #94a3b8; font-size: 0.8rem; margin: 0.8rem 0; text-transform: uppercase; letter-spacing: 0.08em; }
+
+        /* "You are here" marker */
+        .yah-marker { display: flex; flex-direction: column; align-items: center; }
+        .yah-label {
+            background: #ef4444; color: #fff;
+            font-size: 13px; font-weight: 800; letter-spacing: 0.02em;
+            padding: 5px 11px; border-radius: 6px; white-space: nowrap;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+            border: 2px solid #fff; text-transform: uppercase;
+        }
+        .yah-dot {
+            width: 16px; height: 16px; border-radius: 50%;
+            background: #ef4444; border: 3px solid #fff; margin-top: 3px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <div class="display-header">
+        <div class="display-title">
+            <div class="display-logo"><span class="y">Y</span><span class="v">V</span></div>
+            <h1>Trailer Locator</h1>
+        </div>
+        <div class="display-yard" id="yardName"></div>
+    </div>
+
+    <div class="stale-note" id="staleNote">Showing last known location</div>
+    <div class="count-pill" id="countPill"></div>
+
+    <div class="waiting" id="waiting">
+        <div class="waiting-logo"><span class="y">Y</span><span class="v">V</span></div>
+        <h2>Ready</h2>
+        <p>Waiting for a trailer to be sent to the display…</p>
+    </div>
+
+    <script>
+    const DISPLAY = {
+        // Config mirrored from the main app
+        mapTilerKey: 'u9TdeBJu4j9tNG1lZiu5',
+        satelliteStyle: 'https://api.maptiler.com/maps/hybrid/style.json',
+        // Display state comes from the YardViz API: either the signed-in user's
+        // session, or a display key (DISPLAY_KEY app setting) for a yard TV.
+        pollMs: 4000,
+        yards: {
+            // Medina center shifted ~50 yards south for better display framing
+            medina:  { name: 'Medina',  center: [-81.89786783155066, 41.1482120], zoom: 17, youAreHere: [-81.89795624680701, 41.14860406577813] },
+            seville: { name: 'Seville', center: [-81.8687802, 41.0315114], zoom: 16 }
+        },
+
+        map: null,
+        markers: [],
+        yahMarker: null,       // "you are here" marker
+        lastSignature: null,   // to detect changes without redundant re-renders
+        activeYard: null,
+        key: null,
+        setupShown: false,
+
+        init() {
+            const params = new URLSearchParams(location.search);
+            // ?reset clears the stored display key and re-shows setup
+            // (handy on a TV/kiosk where you can't open the console)
+            if (params.has('reset')) {
+                localStorage.removeItem('yardviz_display_key');
+            }
+            // ?key=... stores the display key on this device, then hides it from the URL
+            if (params.get('key')) {
+                localStorage.setItem('yardviz_display_key', params.get('key'));
+            }
+            if (params.has('reset') || params.has('key')) {
+                history.replaceState(null, '', location.pathname);
+            }
+            // Old GitHub tokens are no longer used; don't keep them around
+            localStorage.removeItem('yardviz_display_token');
+            this.key = localStorage.getItem('yardviz_display_key');
+
+            this.map = new maplibregl.Map({
+                container: 'map',
+                style: `${this.satelliteStyle}?key=${this.mapTilerKey}`,
+                center: this.yards.medina.center,
+                zoom: 15,
+                attributionControl: false
+            });
+            // Poll right away rather than waiting for the map: if the map style
+            // is slow or fails, setup and errors must still show.
+            this.poll();
+            setInterval(() => this.poll(), this.pollMs);
+            
+        },
+
+        async poll() {
+            try {
+                let res;
+                if (this.key) {
+                    res = await fetch('/api/public/display', {
+                        headers: { 'X-Display-Key': this.key },
+                        cache: 'no-store'
+                    });
+                    if (res.status === 401) {
+                        // Key was changed by an admin: forget it and ask again
+                        localStorage.removeItem('yardviz_display_key');
+                        this.key = null;
+                        this.showSetup('That display key no longer works. Enter the new one or sign in.');
+                        return;
+                    }
+                } else {
+                    // Signed-in session (a 401 comes back as a sign-in redirect)
+                    res = await fetch('/api/display', { cache: 'no-store', redirect: 'manual' });
+                    if (res.type === 'opaqueredirect' || res.status === 401 || res.status === 403) {
+                        this.showSetup(res.status === 403
+                            ? "This account can't view the display. Sign in with another account or use a display key."
+                            : '');
+                        return;
+                    }
+                }
+                if (!res.ok) return;
+                this.hideSetup();
+                this.apply(await res.json());
+            } catch (e) {
+                console.warn('poll failed', e);
+            }
+        },
+        
+        showSetup(message) {
+            if (this.setupShown) return;
+            this.setupShown = true;
+            const o = document.createElement('div');
+            o.className = 'token-setup';
+            o.id = 'displaySetup';
+            o.innerHTML = `
+                <div class="token-box">
+                    <h2>Set up this display</h2>
+                    <p>${message || 'Sign in with a YardViz account, or enter the display key from your YardViz admin. The key is stored only on this device.'}</p>
+                    <button id="signInBtn">Sign in with Microsoft</button>
+                    <div class="token-or">or</div>
+                    <input type="password" id="tokenInput" placeholder="Display key" autocomplete="off" />
+                    <button id="tokenSave">Save key & start</button>
+                </div>`;
+            document.body.appendChild(o);
+            document.getElementById('signInBtn').onclick = () => {
+                location.href = '/.auth/login/aad?post_login_redirect_uri=' + encodeURIComponent('/display.html');
+            };
+            document.getElementById('tokenSave').onclick = () => {
+                const v = document.getElementById('tokenInput').value.trim();
+                if (!v) return;
+                localStorage.setItem('yardviz_display_key', v);
+                this.key = v;
+                this.hideSetup();
+                this.poll();
+            };
+        },
+        
+        hideSetup() {
+            const o = document.getElementById('displaySetup');
+            if (o) o.remove();
+            this.setupShown = false;
+        },
+
+        apply(state) {
+            const trailers = Array.isArray(state && state.trailers) ? state.trailers : [];
+            const yard = state && state.yard;
+
+            // Build a signature so we only re-render when the pushed set actually changes
+            const sig = JSON.stringify({ yard, ids: trailers.map(t => t.id).sort() });
+            if (sig === this.lastSignature) return;
+            this.lastSignature = sig;
+
+            // Clear old markers
+            this.markers.forEach(m => m.remove());
+            this.markers = [];
+
+            if (trailers.length === 0) {
+                this.showWaiting(true);
+                document.getElementById('countPill').style.display = 'none';
+                document.getElementById('yardName').textContent = '';
+                return;
+            }
+
+            this.showWaiting(false);
+
+            // Yard label + switch base view if the yard changed
+            if (yard && this.yards[yard]) {
+                document.getElementById('yardName').textContent = this.yards[yard].name;
+                this.activeYard = yard;
+            }
+            
+            // "You are here" marker for yards that define one
+            this.drawYouAreHere(yard);
+
+            // Draw markers - keep the whole yard in view (don't zoom to the trailer)
+            let placed = 0;
+            trailers.forEach(t => {
+                const lat = parseFloat(t.lat), lng = parseFloat(t.lng);
+                if (isNaN(lat) || isNaN(lng)) return;
+                const el = document.createElement('div');
+                el.className = 'locate-marker-container';
+                el.innerHTML = `<div class="locate-marker"><span class="locate-marker-text">${t.id}</span></div>
+                                <div class="locate-marker-pointer"></div>`;
+                const marker = new maplibregl.Marker({ element: el, anchor: 'bottom' })
+                    .setLngLat([lng, lat]).addTo(this.map);
+                this.markers.push(marker);
+                placed++;
+            });
+
+            const pill = document.getElementById('countPill');
+            if (placed > 1) {
+                pill.textContent = `${placed} trailers`;
+                pill.style.display = 'block';
+            } else {
+                pill.style.display = 'none';
+            }
+
+            // Center on the yard at a zoom that shows the whole lot, regardless of
+            // how many trailers are pushed - the markers stay in the full-yard view.
+            const yardCfg = (yard && this.yards[yard]) ? this.yards[yard] : this.yards.medina;
+            this.map.flyTo({ center: yardCfg.center, zoom: yardCfg.zoom, duration: 900 });
+        },
+
+        showWaiting(show) {
+            document.getElementById('waiting').classList.toggle('hidden', !show);
+        },
+        
+        drawYouAreHere(yard) {
+            const cfg = yard && this.yards[yard];
+            const yah = cfg && cfg.youAreHere;
+            // Remove any existing marker first (yard may have changed)
+            if (this.yahMarker) { this.yahMarker.remove(); this.yahMarker = null; }
+            if (!yah) return;
+            const el = document.createElement('div');
+            el.className = 'yah-marker';
+            el.innerHTML = `<div class="yah-label">You Are Here</div><div class="yah-dot"></div>`;
+            this.yahMarker = new maplibregl.Marker({ element: el, anchor: 'bottom' })
+                .setLngLat(yah).addTo(this.map);
+        }
+    };
+
+    DISPLAY.init();
+    </script>
+</body>
+</html>

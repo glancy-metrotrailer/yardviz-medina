@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YardViz - Signed out</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <style>
+        :root { --navy: #0c2340; --blue: #0066cc; --bg: #f4f6f9; --card: #ffffff; --text: #1a1f2b; --muted: #5b6475; }
+        @media (prefers-color-scheme: dark) {
+            :root { --bg: #0f1520; --card: #182131; --text: #e6e9ef; --muted: #9aa3b2; }
+        }
+        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+               background: var(--bg); color: var(--text); font-family: Inter, -apple-system, 'Segoe UI', Arial, sans-serif; padding: 16px; }
+        .card { background: var(--card); border-radius: 14px; padding: 2rem 2.25rem; max-width: 380px; width: 100%;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.12); text-align: center; }
+        .logo { width: 48px; height: 48px; margin-bottom: 0.75rem; }
+        h1 { font-size: 1.2rem; margin: 0 0 0.4rem; }
+        p { color: var(--muted); font-size: 0.9rem; margin: 0 0 1.4rem; line-height: 1.45; }
+        a.btn { display: inline-block; background: var(--navy); color: #fff; text-decoration: none; font-weight: 600;
+                padding: 0.65rem 1.4rem; border-radius: 8px; font-size: 0.9rem; }
+        a.btn:hover { background: var(--blue); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img class="logo" src="favicon.svg" alt="">
+        <h1>You're signed out of YardViz</h1>
+        <p>Sign in again with your Metro Trailer Microsoft account to get back to the yard map.</p>
+        <a class="btn" href="/login?post_login_redirect_uri=/">Sign in</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YardViz Admin</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script>
+        // Match the main app's theme choice before first paint
+        (function () {
+            try {
+                var t = localStorage.getItem('trailerVizTheme');
+                if (t) document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+    <style>
+        :root {
+            --navy: #0c2340;
+            --blue: #0066cc;
+            --orange: #F7941D;
+            --green: #16a34a;
+            --red: #dc2626;
+            --bg: #f3f5f8;
+            --card: #ffffff;
+            --text: #172033;
+            --muted: #5b6475;
+            --border: #e2e6ec;
+            --soft: #f1f4f8;
+            --chip-viewer: #64748b;
+            --chip-staff: #0066cc;
+            --chip-manager: #b45309;
+            --chip-admin: #7c3aed;
+            --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 4px 14px rgba(16, 24, 40, 0.06);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0d0f14;
+                --card: #161a22;
+                --text: #e6e9ef;
+                --muted: #9aa3b2;
+                --border: #262c38;
+                --soft: #1d222c;
+                --chip-viewer: #94a3b8;
+                --chip-staff: #4d9bff;
+                --chip-manager: #f59e0b;
+                --chip-admin: #a78bfa;
+                --shadow: 0 1px 2px rgba(0,0,0,0.4);
+            }
+        }
+        :root[data-theme="dark"] {
+            --bg: #0d0f14;
+            --card: #161a22;
+            --text: #e6e9ef;
+            --muted: #9aa3b2;
+            --border: #262c38;
+            --soft: #1d222c;
+            --chip-viewer: #94a3b8;
+            --chip-staff: #4d9bff;
+            --chip-manager: #f59e0b;
+            --chip-admin: #a78bfa;
+            --shadow: 0 1px 2px rgba(0,0,0,0.4);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+        a { color: var(--blue); }
+
+        header {
+            background: var(--navy);
+            color: #fff;
+            padding: 0 16px;
+        }
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+        .brand img { width: 30px; height: 30px; border-radius: 7px; }
+        .brand span.sub { font-weight: 500; opacity: 0.75; }
+        .header-spacer { flex: 1; }
+        .back-link {
+            color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 600;
+            padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.1);
+            white-space: nowrap;
+        }
+        .back-link:hover { background: rgba(255,255,255,0.2); }
+        .who { font-size: 0.8rem; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+        .signout { color: #fff; font-size: 0.8rem; opacity: 0.85; white-space: nowrap; }
+        @media (max-width: 600px) {
+            .header-inner { gap: 10px; }
+            .who, .brand span.sub { display: none; }
+        }
+
+        main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
+
+        .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+        .tab {
+            background: none; border: none; font: inherit; color: var(--muted);
+            font-weight: 600; padding: 10px 14px; cursor: pointer;
+            border-bottom: 2px solid transparent; margin-bottom: -1px;
+        }
+        .tab.active { color: var(--text); border-bottom-color: var(--orange); }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        .toolbar h2 { margin: 0; font-size: 1.1rem; flex: 1; min-width: 160px; }
+        input[type="text"], input[type="email"], input[type="search"], select {
+            font: inherit; color: var(--text); background: var(--card);
+            border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; min-width: 0;
+        }
+        input:focus, select:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: transparent; }
+        .btn {
+            font: inherit; font-weight: 600; border-radius: 8px; padding: 8px 14px;
+            cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text);
+            white-space: nowrap;
+        }
+        .btn:hover { background: var(--soft); }
+        .btn-primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+        .btn-primary:hover { background: var(--blue); border-color: var(--blue); }
+        .btn-danger { color: var(--red); }
+        .btn-small { padding: 5px 10px; font-size: 0.8rem; }
+        .btn:disabled { opacity: 0.5; cursor: default; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th {
+            text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em;
+            color: var(--muted); font-weight: 700; padding: 10px 14px; border-bottom: 1px solid var(--border);
+        }
+        td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        tr:last-child td { border-bottom: none; }
+        .u-name { font-weight: 600; }
+        .u-email { color: var(--muted); font-size: 0.82rem; word-break: break-all; }
+        .role-chip {
+            display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+            color: #fff; white-space: nowrap;
+        }
+        .role-viewer { background: var(--chip-viewer); }
+        .role-staff { background: var(--chip-staff); }
+        .role-manager { background: var(--chip-manager); }
+        .role-admin { background: var(--chip-admin); }
+        .yard-chip {
+            display: inline-block; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px;
+            background: var(--soft); border: 1px solid var(--border); margin: 0 4px 4px 0; white-space: nowrap;
+        }
+        .status-off { color: var(--muted); font-style: italic; }
+        .lock-note { color: var(--muted); font-size: 0.78rem; }
+        .row-actions { display: flex; gap: 6px; justify-content: flex-end; }
+
+        /* Small screens: rows become stacked cards */
+        @media (max-width: 720px) {
+            table, thead, tbody, tr, td { display: block; width: 100%; }
+            thead { display: none; }
+            tr { border-bottom: 1px solid var(--border); padding: 10px 0; }
+            td { border: none; padding: 4px 14px; }
+            .row-actions { justify-content: flex-start; }
+        }
+
+        .roles-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px; margin-top: 18px;
+        }
+        .role-card { padding: 14px 16px; }
+        .role-card h3 { margin: 0 0 6px; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+        .role-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.82rem; }
+
+        .activity-list { list-style: none; margin: 0; padding: 0; }
+        .activity-item { display: grid; grid-template-columns: 150px 1fr; gap: 4px 14px; padding: 11px 16px; border-bottom: 1px solid var(--border); }
+        .activity-item:last-child { border-bottom: none; }
+        .activity-when { color: var(--muted); font-size: 0.82rem; }
+        .activity-what { font-weight: 600; }
+        .activity-who { color: var(--muted); font-size: 0.82rem; grid-column: 2; }
+        @media (max-width: 600px) {
+            .activity-item { grid-template-columns: 1fr; }
+            .activity-who { grid-column: 1; }
+        }
+
+        .empty { text-align: center; color: var(--muted); padding: 36px 16px; }
+        .notice {
+            padding: 12px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.88rem;
+            background: var(--soft); border: 1px solid var(--border);
+        }
+
+        /* Edit dialog */
+        .dialog-backdrop {
+            position: fixed; inset: 0; background: rgba(8, 14, 26, 0.55); display: none;
+            align-items: center; justify-content: center; padding: 16px; z-index: 100;
+        }
+        .dialog-backdrop.open { display: flex; }
+        .dialog { width: 100%; max-width: 440px; padding: 20px 22px; }
+        .dialog h3 { margin: 0 0 14px; font-size: 1.05rem; }
+        .field { margin-bottom: 14px; }
+        .field label.lbl { display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 5px; }
+        .field input[type="text"], .field input[type="email"], .field select { width: 100%; }
+        .field .hint { color: var(--muted); font-size: 0.78rem; margin-top: 4px; }
+        .check-row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .check-row label {
+            display: flex; align-items: center; gap: 6px; padding: 7px 11px; border: 1px solid var(--border);
+            border-radius: 8px; cursor: pointer; font-size: 0.88rem;
+        }
+        .dialog-error { color: var(--red); font-size: 0.85rem; min-height: 1.2em; margin-bottom: 8px; }
+        .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+        .toast {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 10px;
+            font-size: 0.88rem; box-shadow: 0 6px 20px rgba(0,0,0,0.25); display: none; z-index: 200;
+            max-width: calc(100% - 32px);
+        }
+        .toast.error { background: var(--red); }
+        .toast.show { display: block; }
+
+        .denied { max-width: 440px; margin: 60px auto; padding: 26px; text-align: center; }
+        .denied h2 { margin: 0 0 6px; }
+        .denied p { color: var(--muted); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="brand"><img src="favicon.svg" alt="">YardViz <span class="sub">Admin</span></div>
+            <div class="header-spacer"></div>
+            <span class="who" id="who"></span>
+            <a class="signout" href="/logout">Sign out</a>
+            <a class="back-link" href="/">← Yard map</a>
+        </div>
+    </header>
+
+    <main id="main" hidden>
+        <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="users" onclick="Admin.showTab('users')">Users</button>
+            <button class="tab" data-tab="activity" onclick="Admin.showTab('activity')">Activity</button>
+        </div>
+
+        <section id="tab-users">
+            <div class="toolbar">
+                <h2>Users <span id="userCount" style="color:var(--muted);font-weight:500;"></span></h2>
+                <input type="search" id="userSearch" placeholder="Search name or email" oninput="Admin.renderUsers()">
+                <button class="btn btn-primary" onclick="Admin.openEditor()">Add user</button>
+            </div>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr><th>User</th><th>Role</th><th>Yards</th><th>Status</th><th></th></tr>
+                    </thead>
+                    <tbody id="userRows"></tbody>
+                </table>
+            </div>
+
+            <div class="roles-grid" id="rolesGrid"></div>
+        </section>
+
+        <section id="tab-activity" hidden>
+            <div class="toolbar">
+                <h2>Activity</h2>
+                <select id="activityYard" onchange="Admin.loadActivity()">
+                    <option value="">All yards</option>
+                </select>
+                <input type="search" id="activitySearch" placeholder="Search user, trailer or action" oninput="Admin.renderActivity()">
+                <button class="btn" onclick="Admin.loadActivity()">Refresh</button>
+            </div>
+            <div class="notice">Every change made through YardViz is recorded with who made it. SkyBitz updates from the fetch flow are not listed.</div>
+            <div class="card">
+                <ul class="activity-list" id="activityList"></ul>
+            </div>
+        </section>
+    </main>
+
+    <div class="card denied" id="denied" hidden>
+        <h2>Admins only</h2>
+        <p id="deniedText">Your account can't manage users.</p>
+        <a class="btn btn-primary" href="/" style="text-decoration:none;display:inline-block;">Back to the yard map</a>
+    </div>
+
+    <div class="dialog-backdrop" id="editor" onclick="if (event.target === this) Admin.closeEditor()">
+        <div class="card dialog" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+            <h3 id="editorTitle">Add user</h3>
+            <div class="field">
+                <label class="lbl" for="fEmail">Work email</label>
+                <input type="email" id="fEmail" placeholder="name@metrotrailer.com" autocomplete="off">
+                <div class="hint">They sign in with this Microsoft account.</div>
+            </div>
+            <div class="field">
+                <label class="lbl" for="fName">Name</label>
+                <input type="text" id="fName" placeholder="Optional - shown in the app">
+            </div>
+            <div class="field">
+                <label class="lbl" for="fRole">Role</label>
+                <select id="fRole" onchange="Admin.syncYardBoxes()"></select>
+                <div class="hint" id="roleHint"></div>
+            </div>
+            <div class="field">
+                <span class="lbl" style="display:block;font-weight:600;font-size:0.82rem;margin-bottom:5px;">Yards</span>
+                <div class="check-row" id="fYards"></div>
+                <div class="hint" id="yardHint"></div>
+            </div>
+            <div class="field">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                    <input type="checkbox" id="fActive" checked> Active (can sign in)
+                </label>
+            </div>
+            <div class="dialog-error" id="editorError"></div>
+            <div class="dialog-actions">
+                <button class="btn" onclick="Admin.closeEditor()">Cancel</button>
+                <button class="btn btn-primary" id="saveBtn" onclick="Admin.saveUser()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+    const ROLE_DESCRIPTIONS = {
+        viewer: ['See the yard map, lists and checkout log', 'No changes'],
+        staff: ['Everything View-only can do', 'Check trailers in and undo a check-in'],
+        manager: ['Everything Yard staff can do', 'Check out / drop off', 'Picked Up list: check out or ignore', 'Remove from SkyBitz groups', 'Driver display, edit checkout log'],
+        admin: ['Everything a Yard manager can do', 'Every yard', 'Manage users, view activity', 'Import trailer data']
+    };
+
+    const Admin = {
+        data: null,
+        activity: [],
+        editingEmail: null,
+
+        esc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        },
+
+        async api(path, opts = {}) {
+            const res = await fetch('/api/' + path, {
+                method: opts.method || 'GET',
+                headers: opts.body ? { 'Content-Type': 'application/json' } : {},
+                body: opts.body ? JSON.stringify(opts.body) : undefined,
+                cache: 'no-store',
+                redirect: 'manual'
+            });
+            if (res.type === 'opaqueredirect' || res.status === 401) {
+                location.href = '/.auth/login/aad?post_login_redirect_uri=' + encodeURIComponent('/admin.html');
+                throw new Error('Signing in...');
+            }
+            let body = null;
+            try { body = await res.json(); } catch (e) {}
+            if (!res.ok) {
+                const err = new Error((body && body.error) || `Request failed (${res.status})`);
+                err.status = res.status;
+                throw err;
+            }
+            return body;
+        },
+
+        toast(msg, isError) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = 'toast show' + (isError ? ' error' : '');
+            clearTimeout(this._t);
+            this._t = setTimeout(() => { t.className = 'toast'; }, 3500);
+        },
+
+        async init() {
+            let me;
+            try {
+                me = await this.api('me');
+            } catch (e) {
+                this.deny(e.message);
+                return;
+            }
+            document.getElementById('who').textContent = me.email ? `${me.name || me.email}` : '';
+            if (!me.access || !(me.permissions || []).includes('users')) {
+                this.deny(me.access ? `Your role (${me.roleLabel}) can't manage users.` : (me.reason || ''));
+                return;
+            }
+            document.getElementById('main').hidden = false;
+            await this.loadUsers();
+            const sel = document.getElementById('activityYard');
+            this.data.yards.forEach(y => sel.insertAdjacentHTML('beforeend', `<option value="${this.esc(y.id)}">${this.esc(y.name)}</option>`));
+            if (location.hash === '#activity') this.showTab('activity');
+        },
+
+        deny(text) {
+            document.getElementById('deniedText').textContent = text || "Your account can't manage users.";
+            document.getElementById('denied').hidden = false;
+        },
+
+        showTab(tab) {
+            document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+            document.getElementById('tab-users').hidden = tab !== 'users';
+            document.getElementById('tab-activity').hidden = tab !== 'activity';
+            history.replaceState(null, '', tab === 'activity' ? '#activity' : '#');
+            if (tab === 'activity' && !this.activityLoaded) this.loadActivity();
+        },
+
+        // ---------------- users ----------------
+        async loadUsers() {
+            try {
+                this.data = await this.api('manage/users');
+            } catch (e) {
+                this.toast(e.message, true);
+                return;
+            }
+            this.renderUsers();
+            this.renderRoles();
+        },
+
+        roleLabel(id) {
+            const r = this.data.roles.find(x => x.id === id);
+            return r ? r.label : id;
+        },
+
+        yardName(id) {
+            const y = this.data.yards.find(x => x.id === id);
+            return y ? y.name : id;
+        },
+
+        renderUsers() {
+            const term = document.getElementById('userSearch').value.trim().toLowerCase();
+            const listed = new Set(this.data.users.map(u => u.email.toLowerCase()));
+            // Bootstrap admins from the app setting appear even if not in the list
+            const rows = this.data.bootstrapAdmins
+                .filter(e => !listed.has(e))
+                .map(e => ({ email: e, name: '', role: 'admin', yards: this.data.yards.map(y => y.id), active: true, bootstrap: true }))
+                .concat(this.data.users.map(u => Object.assign({}, u, {
+                    bootstrap: this.data.bootstrapAdmins.includes(u.email.toLowerCase())
+                })));
+            const filtered = rows.filter(u => !term || `${u.name} ${u.email}`.toLowerCase().includes(term));
+            document.getElementById('userCount').textContent = `(${rows.length})`;
+
+            const tbody = document.getElementById('userRows');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty">${term ? 'No users match your search.' : 'No users yet. Add the first one.'}</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = filtered.map(u => {
+                const yards = u.role === 'admin'
+                    ? '<span class="yard-chip">All yards</span>'
+                    : (u.yards || []).map(y => `<span class="yard-chip">${this.esc(this.yardName(y))}</span>`).join('');
+                const isMe = u.email.toLowerCase() === this.data.me;
+                const actions = u.bootstrap
+                    ? '<span class="lock-note">Set in Azure (ADMIN_EMAILS)</span>'
+                    : `<button class="btn btn-small" onclick="Admin.openEditor('${this.esc(u.email)}')">Edit</button>
+                       ${isMe ? '' : `<button class="btn btn-small btn-danger" onclick="Admin.removeUser('${this.esc(u.email)}')">Remove</button>`}`;
+                return `<tr>
+                    <td><div class="u-name">${this.esc(u.name || u.email.split('@')[0])}${isMe ? ' <span class="lock-note">(you)</span>' : ''}</div>
+                        <div class="u-email">${this.esc(u.email)}</div></td>
+                    <td><span class="role-chip role-${this.esc(u.role)}">${this.esc(this.roleLabel(u.role))}</span></td>
+                    <td>${yards}</td>
+                    <td>${u.active === false ? '<span class="status-off">Inactive</span>' : 'Active'}</td>
+                    <td><div class="row-actions">${actions}</div></td>
+                </tr>`;
+            }).join('');
+        },
+
+        renderRoles() {
+            document.getElementById('rolesGrid').innerHTML = this.data.roles.map(r => `
+                <div class="card role-card">
+                    <h3><span class="role-chip role-${this.esc(r.id)}">${this.esc(r.label)}</span></h3>
+                    <ul>${(ROLE_DESCRIPTIONS[r.id] || []).map(d => `<li>${this.esc(d)}</li>`).join('')}</ul>
+                </div>`).join('');
+        },
+
+        openEditor(email) {
+            const u = email ? this.data.users.find(x => x.email.toLowerCase() === email.toLowerCase()) : null;
+            this.editingEmail = u ? u.email : null;
+            document.getElementById('editorTitle').textContent = u ? 'Edit user' : 'Add user';
+            const fEmail = document.getElementById('fEmail');
+            fEmail.value = u ? u.email : '';
+            fEmail.disabled = !!u;
+            document.getElementById('fName').value = u ? (u.name || '') : '';
+            const roleSel = document.getElementById('fRole');
+            roleSel.innerHTML = this.data.roles.map(r => `<option value="${this.esc(r.id)}">${this.esc(r.label)}</option>`).join('');
+            roleSel.value = u ? u.role : 'staff';
+            const isMe = u && u.email.toLowerCase() === this.data.me;
+            roleSel.disabled = !!isMe;
+            document.getElementById('fActive').checked = u ? u.active !== false : true;
+            document.getElementById('fActive').disabled = !!isMe;
+            document.getElementById('fYards').innerHTML = this.data.yards.map(y => `
+                <label><input type="checkbox" value="${this.esc(y.id)}" ${!u || (u.yards || []).includes(y.id) ? 'checked' : ''}> ${this.esc(y.name)}</label>`).join('');
+            document.getElementById('editorError').textContent = isMe ? "You can't change your own role or deactivate yourself." : '';
+            this.syncYardBoxes();
+            document.getElementById('editor').classList.add('open');
+            (u ? document.getElementById('fName') : fEmail).focus();
+        },
+
+        syncYardBoxes() {
+            const role = document.getElementById('fRole').value;
+            const isAdmin = role === 'admin';
+            document.querySelectorAll('#fYards input').forEach(cb => {
+                cb.disabled = isAdmin;
+                if (isAdmin) cb.checked = true;
+            });
+            document.getElementById('yardHint').textContent = isAdmin ? 'Admins always have every yard.' : 'They only see and change the yards ticked here.';
+            document.getElementById('roleHint').textContent = (ROLE_DESCRIPTIONS[role] || []).slice(1).join(' · ') || (ROLE_DESCRIPTIONS[role] || [])[0] || '';
+        },
+
+        closeEditor() {
+            document.getElementById('editor').classList.remove('open');
+        },
+
+        async saveUser() {
+            const btn = document.getElementById('saveBtn');
+            const body = {
+                email: this.editingEmail || document.getElementById('fEmail').value.trim(),
+                name: document.getElementById('fName').value.trim(),
+                role: document.getElementById('fRole').value,
+                yards: Array.from(document.querySelectorAll('#fYards input:checked')).map(cb => cb.value),
+                active: document.getElementById('fActive').checked
+            };
+            btn.disabled = true;
+            document.getElementById('editorError').textContent = '';
+            try {
+                await this.api('manage/users', { method: 'PUT', body });
+                this.closeEditor();
+                this.toast(`Saved ${body.email}`);
+                await this.loadUsers();
+                this.activityLoaded = false;
+            } catch (e) {
+                document.getElementById('editorError').textContent = e.message;
+            } finally {
+                btn.disabled = false;
+            }
+        },
+
+        async removeUser(email) {
+            if (!confirm(`Remove ${email}? They will lose access to YardViz right away.`)) return;
+            try {
+                await this.api('manage/users?email=' + encodeURIComponent(email), { method: 'DELETE' });
+                this.toast(`Removed ${email}`);
+                await this.loadUsers();
+                this.activityLoaded = false;
+            } catch (e) {
+                this.toast(e.message, true);
+            }
+        },
+
+        // ---------------- activity ----------------
+        async loadActivity() {
+            const yard = document.getElementById('activityYard').value;
+            const list = document.getElementById('activityList');
+            list.innerHTML = '<li class="empty">Loading...</li>';
+            try {
+                const r = await this.api('manage/activity?limit=300' + (yard ? '&yard=' + encodeURIComponent(yard) : ''));
+                this.activity = r.entries || [];
+                this.activityLoaded = true;
+            } catch (e) {
+                list.innerHTML = `<li class="empty">${this.esc(e.message)}</li>`;
+                return;
+            }
+            this.renderActivity();
+        },
+
+        renderActivity() {
+            const term = document.getElementById('activitySearch').value.trim().toLowerCase();
+            const items = this.activity.filter(a => !term || `${a.user} ${a.action} ${a.yard || ''}`.toLowerCase().includes(term));
+            const list = document.getElementById('activityList');
+            if (items.length === 0) {
+                list.innerHTML = `<li class="empty">${term ? 'Nothing matches your search.' : 'No activity yet.'}</li>`;
+                return;
+            }
+            list.innerHTML = items.map(a => {
+                const d = new Date(a.date);
+                const when = isNaN(d) ? '' : d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+                const action = a.action.charAt(0).toUpperCase() + a.action.slice(1);
+                return `<li class="activity-item">
+                    <div class="activity-when">${this.esc(when)}</div>
+                    <div class="activity-what">${this.esc(action)}${a.yard ? ` <span class="yard-chip">${this.esc(this.yardName(a.yard))}</span>` : ''}</div>
+                    <div class="activity-who">${this.esc(a.user)}</div>
+                </li>`;
+            }).join('');
+        }
+    };
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') Admin.closeEditor(); });
+    Admin.init();
+    </script>
+</body>
+</html>

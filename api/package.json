@@ -1,0 +1,17 @@
+{
+  "name": "yardviz-api",
+  "version": "2.0.0",
+  "private": true,
+  "description": "YardViz API: sign-in, roles, per-yard permissions, and server-side actions",
+  "main": "src/functions/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "func start",
+    "test": "node --test ../tests/*.test.js"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.5.0"
+  }
+}
