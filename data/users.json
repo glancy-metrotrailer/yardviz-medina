@@ -13,6 +13,20 @@
       "active": true,
       "updatedAt": "2026-12-02T16:12:10.770Z",
       "updatedBy": "glancy@metrotrl.com"
+    },
+    {
+      "createdAt": "2026-12-02T16:12:51.934Z",
+      "createdBy": "glancy@metrotrl.com",
+      "email": "jstowe@metrotrailer.com",
+      "name": "Justin Stowe",
+      "role": "manager",
+      "yards": [
+        "medina",
+        "seville"
+      ],
+      "active": true,
+      "updatedAt": "2026-12-02T16:12:51.934Z",
+      "updatedBy": "glancy@metrotrl.com"
     }
   ]
 }
