@@ -17,6 +17,7 @@ function createMockBackend(seed = {}) {
     const commits = [];        // newest first: { sha, path, message, date }
     const flowCalls = [];      // { name, body }
     const flowResponses = {};  // name -> { status, body } (default 200 {})
+    const flowDelays = {};     // name -> ms before the flow answers
     let failNextPut = 0;       // simulate conflicts
 
     for (const [p, data] of Object.entries(seed)) {
@@ -86,6 +87,15 @@ function createMockBackend(seed = {}) {
         const name = url.pathname.replace(/^\//, '');
         const body = init && init.body ? JSON.parse(init.body) : {};
         flowCalls.push({ name, body });
+        const delay = flowDelays[name] || 0;
+        if (delay) {
+            // Honour the caller's abort signal like real fetch does.
+            await new Promise((resolve, reject) => {
+                const t = setTimeout(resolve, delay);
+                const signal = init && init.signal;
+                if (signal) signal.addEventListener('abort', () => { clearTimeout(t); reject(signal.reason); }, { once: true });
+            });
+        }
         const r = flowResponses[name] || { status: 200, body: {} };
         return jsonResponse(r.status, r.body);
     }
@@ -110,6 +120,7 @@ function createMockBackend(seed = {}) {
         commits,
         flowCalls,
         flowResponses,
+        flowDelays,
         read(p) { const f = files.get(p); return f ? JSON.parse(f.text) : null; },
         write(p, data) { const text = JSON.stringify(data, null, 2); files.set(p, { text, sha: makeSha(text) }); },
         simulateConflicts(n) { failNextPut = n; }
