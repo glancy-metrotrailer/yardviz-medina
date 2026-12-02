@@ -606,7 +606,7 @@
       "batteryStatus": "OK",
       "arrivedAt": "2026-12-02T16:00:43.9000113Z",
       "timeOfObservation": "2026-12-02T16:18:04Z",
-      "checkedIn": true,
+      "checkedIn": false,
       "pickedUp": false,
       "isNew": false,
       "fleetStatus": "Available",
@@ -3937,7 +3937,7 @@
       "ignoredAt": "2026-12-02T16:16:22.766Z"
     }
   ],
-  "timestamp": 1796229361458,
+  "timestamp": 1796229404636,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-02T16:36:01.458Z"
+  "lastModified": "2026-12-02T16:36:44.636Z"
 }
