@@ -2079,14 +2079,6 @@
   ],
   "departed": [
     {
-      "id": "96417",
-      "mtsn": "SHB8AJBL243055509",
-      "lastLat": 41.14864,
-      "lastLng": -81.89802,
-      "lastSeen": "2026-12-01T15:30:59.4712975Z",
-      "missedCycles": 1
-    },
-    {
       "id": "5620289",
       "mtsn": "SVE5CLAG222538531",
       "lastLat": 41.1483,
@@ -3936,9 +3928,13 @@
     {
       "id": "5303012",
       "ignoredAt": "2026-12-01T19:42:20.017Z"
+    },
+    {
+      "id": "96417",
+      "ignoredAt": "2026-12-02T16:16:21.152Z"
     }
   ],
-  "timestamp": 1796228177647,
+  "timestamp": 1796228181152,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-02T16:16:17.647Z"
+  "lastModified": "2026-12-02T16:16:21.152Z"
 }
