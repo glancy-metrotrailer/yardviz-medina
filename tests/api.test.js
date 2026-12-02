@@ -348,3 +348,43 @@ test('activity shows who did what, newest first, and skips flow commits', async 
     assert.equal(r.body.entries[0].action, 'pick up MTRZ100046');
     assert.equal(r.body.entries[1].user, 'staff@metrotrailer.com');
 });
+
+// ---------------------------------------------------------------- slow flows
+
+test('a flow slower than the wait still saves the check-in and reports it as pending', async () => {
+    mockEnv({ FLOW_WAIT_MS: '100' });
+    mock.flowDelays['medina-checkin'] = 400;
+    const started = Date.now();
+    const r = await call('POST', '/api/yards/medina/trailers/MTRZ100045/checkin', { as: 'staff@metrotrailer.com', body: {} });
+    assert.equal(r.status, 200);
+    assert.equal(r.body.pending, true);
+    assert.ok(Date.now() - started < 380, 'did not wait for the slow flow');
+    assert.equal(trailer('MTRZ100045').checkedIn, true);
+    assert.equal(flows('medina-checkin').length, 1, 'the flow was still started once');
+    delete process.env.FLOW_WAIT_MS;
+});
+
+test('a slow pickup still saves; a slow group removal leaves the group showing', async () => {
+    mockEnv({ FLOW_WAIT_MS: '100' });
+    mock.flowDelays['medina-pickup'] = 400;
+    mock.flowDelays['medina-remove-group'] = 400;
+    const as = 'manager@metrotrailer.com';
+    const p = await call('POST', '/api/yards/medina/trailers/MTRZ100046/pickup', { as, body: {} });
+    assert.equal(p.body.pending, true);
+    assert.equal(trailer('MTRZ100046').pickedUp, true);
+    const g = await call('POST', '/api/yards/medina/trailers/MTRZ100045/remove-group', { as, body: {} });
+    assert.equal(g.status, 200);
+    assert.equal(g.body.pending, true);
+    assert.equal(trailer('MTRZ100045').skybitzGroup, 'MEDINA-HOLD');
+    delete process.env.FLOW_WAIT_MS;
+});
+
+test('a slow departed check-out still logs the departure', async () => {
+    mockEnv({ FLOW_WAIT_MS: '100' });
+    mock.flowDelays['medina-pickup'] = 400;
+    const r = await call('POST', '/api/yards/medina/departed/MTRZ200001/checkout', { as: 'manager@metrotrailer.com', body: {} });
+    assert.equal(r.status, 200);
+    assert.equal(r.body.pending, true);
+    assert.ok(mock.read('data/checkout-log-medina.json').log.some(e => e.id === 'MTRZ200001'));
+    delete process.env.FLOW_WAIT_MS;
+});
