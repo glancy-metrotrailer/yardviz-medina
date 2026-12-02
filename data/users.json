@@ -1,0 +1,18 @@
+{
+  "users": [
+    {
+      "createdAt": "2026-12-02T16:12:10.770Z",
+      "createdBy": "glancy@metrotrl.com",
+      "email": "anyland@metrotrailer.com",
+      "name": "Adam Nyland",
+      "role": "manager",
+      "yards": [
+        "medina",
+        "seville"
+      ],
+      "active": true,
+      "updatedAt": "2026-12-02T16:12:10.770Z",
+      "updatedBy": "glancy@metrotrl.com"
+    }
+  ]
+}
