@@ -2303,16 +2303,7 @@
       "vin": "1TTF4820762015493"
     }
   ],
-  "departed": [
-    {
-      "id": "5317960",
-      "mtsn": "SHB81JBL233518752",
-      "lastLat": 41.14806,
-      "lastLng": -81.89836,
-      "lastSeen": "2026-12-08T15:31:01.1546411Z",
-      "missedCycles": 1
-    }
-  ],
+  "departed": [],
   "departing": [],
   "ignored": [
     {
@@ -4222,9 +4213,13 @@
     {
       "id": "T2217",
       "ignoredAt": "2026-12-08T21:00:03.617Z"
+    },
+    {
+      "id": "5317960",
+      "ignoredAt": "2026-12-08T21:00:40.014Z"
     }
   ],
-  "timestamp": 1796763603617,
+  "timestamp": 1796763640014,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-08T21:00:03.617Z"
+  "lastModified": "2026-12-08T21:00:40.014Z"
 }
