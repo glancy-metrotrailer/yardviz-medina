@@ -2651,7 +2651,7 @@
             
             <div class="style-selector">
                 <div class="drone-photo-row" id="dronePhotoRow">
-                    <button class="bounds-toggle" id="dronePhotoEditBtn" onclick="app.enterPhotoAlign()" title="Move, resize or rotate the drone photo">
+                    <button class="bounds-toggle req-admin" id="dronePhotoEditBtn" onclick="app.enterPhotoAlign()" title="Move, resize or rotate the drone photo">
                         <span class="bounds-toggle-icon">✎</span> Align
                     </button>
                     <button class="bounds-toggle" id="dronePhotoBtn" onclick="app.toggleDronePhoto()" title="Show the drone photo of this yard over the map">
@@ -3537,8 +3537,12 @@
         toggleDronePhoto() {
             if (this.state.photoAligning) return;
             if (!this.getSavedPhotoCorners()) {
-                this.showToast('The drone photo hasn\'t been placed yet. Line it up, then save.', 'info');
-                this.enterPhotoAlign();
+                if (this.can('users')) {
+                    this.showToast('The drone photo hasn\'t been placed yet. Line it up, then save.', 'info');
+                    this.enterPhotoAlign();
+                } else {
+                    this.showToast('The drone photo hasn\'t been placed yet. Ask an admin to align it.', 'info');
+                }
                 return;
             }
             this.state.photoVisible = !this.state.photoVisible;
@@ -3548,6 +3552,11 @@
         
         async enterPhotoAlign() {
             if (this.state.photoAligning || !this.state.map) return;
+            // Aligning the photo is an admin task
+            if (!this.can('users')) {
+                this.showToast('Only admins can align the drone photo', 'info');
+                return;
+            }
             const ov = this.getPhotoConfig();
             const url = this.getPhotoUrl();
             if (!ov || !url) {
