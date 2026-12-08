@@ -30,6 +30,12 @@ async function session(browser, email, opts = {}) {
         return route.abort();
     });
     await ctx.route(/api\.maptiler\.com|cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com/, route => route.abort());
+    // A plain stand-in map style so the map finishes loading offline
+    // (registered after the block above, so it takes precedence).
+    await ctx.route(/api\.maptiler\.com\/maps\/.*style\.json/, route => route.fulfill({
+        contentType: 'application/json',
+        body: JSON.stringify({ version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#2b3a2e' } }] })
+    }));
     const page = await ctx.newPage();
     page.errors = [];
     page.on('pageerror', e => page.errors.push(e.message));
