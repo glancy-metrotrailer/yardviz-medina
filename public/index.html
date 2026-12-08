@@ -5563,13 +5563,41 @@ const file = event.target.files[0];
             this.state.selectedTrailerId = trailerId;
             this.renderTrailerList();
             
-            this.state.map.flyTo({
+            // Open the popup first so its height is known, then fly so the
+            // trailer sits low enough for the whole popup to fit above it.
+            this.showTrailerPopup(trailer);
+            const map = this.state.map;
+            const mapH = map.getContainer().clientHeight;
+            const el = this.state.currentPopup && this.state.currentPopup.getElement();
+            const popupH = el ? el.getBoundingClientRect().height : 0;
+            const trailerY = Math.min(16 + popupH + this.popupOffset, mapH - 40);
+            map.flyTo({
                 center: [trailer.lng, trailer.lat],
                 zoom: 19,
-                duration: 1000
+                duration: 1000,
+                offset: [0, Math.max(0, trailerY - mapH / 2)]
             });
-            
-            this.showTrailerPopup(trailer);
+            map.once('moveend', () => this.keepPopupInView());
+        },
+        
+        popupOffset: 25,
+        
+        // Pan the map just enough to bring the whole popup on screen.
+        keepPopupInView() {
+            const popup = this.state.currentPopup;
+            const map = this.state.map;
+            if (!popup || !map || !popup.isOpen()) return;
+            const el = popup.getElement();
+            if (!el) return;
+            const box = map.getContainer().getBoundingClientRect();
+            const r = el.getBoundingClientRect();
+            const m = 16;
+            let dx = 0, dy = 0;
+            if (r.top < box.top + m || r.height > box.height - 2 * m) dy = r.top - (box.top + m);
+            else if (r.bottom > box.bottom - m) dy = r.bottom - (box.bottom - m);
+            if (r.left < box.left + m) dx = r.left - (box.left + m);
+            else if (r.right > box.right - m) dx = r.right - (box.right - m);
+            if (Math.abs(dx) > 1 || Math.abs(dy) > 1) map.panBy([dx, dy], { duration: 300 });
         },
         
         // Decode Business Central enum encoding (e.g. "On_x0020_Rent" -> "On Rent")
@@ -5610,6 +5638,8 @@ const file = event.target.files[0];
             container.querySelectorAll('.popup-pane').forEach(p => {
                 p.classList.toggle('active', p.getAttribute('data-pane') === tab);
             });
+            // The other tab may be taller: keep it all on screen
+            requestAnimationFrame(() => this.keepPopupInView());
         },
         
         showTrailerPopup(trailer) {
@@ -5727,14 +5757,23 @@ const file = event.target.files[0];
                 <button class="btn-display req-manage" style="width:100%; margin-top:8px;" onclick="app.sendToDisplay('${trailer.id}')">🖥️ Show on Display</button>
             `;
             
+            // Always above the trailer, so the fly-to in selectTrailer can
+            // leave exactly the room it needs.
             this.state.currentPopup = new maplibregl.Popup({
                 closeButton: true,
                 closeOnClick: false,
-                offset: 25
+                offset: this.popupOffset,
+                anchor: 'bottom'
             })
             .setLngLat([trailer.lng, trailer.lat])
             .setHTML(popupContent)
             .addTo(this.state.map);
+            // On a short screen, scroll inside the popup rather than run off it
+            const content = this.state.currentPopup.getElement().querySelector('.maplibregl-popup-content');
+            if (content) {
+                content.style.maxHeight = `${Math.max(180, this.state.map.getContainer().clientHeight - 32 - this.popupOffset - 16)}px`;
+                content.style.overflowY = 'auto';
+            }
         },
         
         updateStats() {
