@@ -2335,14 +2335,6 @@
       "lastLng": -81.89836,
       "lastSeen": "2026-12-08T15:31:01.1546411Z",
       "missedCycles": 1
-    },
-    {
-      "id": "5622278",
-      "mtsn": "SVE5DJBL233694434",
-      "lastLat": 41.14843,
-      "lastLng": -81.89832,
-      "lastSeen": "2026-12-08T20:30:55.6640554Z",
-      "missedCycles": 1
     }
   ],
   "departing": [],
@@ -4238,9 +4230,13 @@
     {
       "id": "5522101",
       "ignoredAt": "2026-12-08T20:59:55.847Z"
+    },
+    {
+      "id": "5622278",
+      "ignoredAt": "2026-12-08T20:59:57.551Z"
     }
   ],
-  "timestamp": 1796763595847,
+  "timestamp": 1796763597551,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-08T20:59:55.847Z"
+  "lastModified": "2026-12-08T20:59:57.551Z"
 }
