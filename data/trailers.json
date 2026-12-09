@@ -2095,14 +2095,6 @@
       "lastLng": -81.89842,
       "lastSeen": "2026-12-09T18:31:04.4092916Z",
       "missedCycles": 1
-    },
-    {
-      "id": "T2754",
-      "mtsn": "SHB8AJBL235136912",
-      "lastLat": 41.14846,
-      "lastLng": -81.89723,
-      "lastSeen": "2026-12-09T18:31:04.4093263Z",
-      "missedCycles": 1
     }
   ],
   "departing": [],
@@ -4044,7 +4036,7 @@
       "ignoredAt": "2026-12-09T13:24:50.918Z"
     }
   ],
-  "timestamp": 1796843868271,
+  "timestamp": 1796843870282,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-09T19:17:48.271Z"
+  "lastModified": "2026-12-09T19:17:50.282Z"
 }
