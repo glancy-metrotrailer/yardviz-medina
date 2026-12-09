@@ -1,6 +1,20 @@
 {
   "users": [
     {
+      "createdAt": "2026-12-09T13:16:59.237Z",
+      "createdBy": "glancy@metrotrl.com",
+      "email": "aharris@metrotrl.com",
+      "name": "Adam Harris",
+      "role": "viewer",
+      "yards": [
+        "medina",
+        "seville"
+      ],
+      "active": true,
+      "updatedAt": "2026-12-09T13:16:59.237Z",
+      "updatedBy": "glancy@metrotrl.com"
+    },
+    {
       "createdAt": "2026-12-09T13:15:48.638Z",
       "createdBy": "glancy@metrotrl.com",
       "email": "anyland@metrotrl.com",
