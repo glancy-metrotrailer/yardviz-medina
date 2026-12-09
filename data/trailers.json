@@ -2065,14 +2065,6 @@
   ],
   "departed": [
     {
-      "id": "6381",
-      "mtsn": "SHB7BLAG222161480",
-      "lastLat": 41.14785,
-      "lastLng": -81.89817,
-      "lastSeen": "2026-12-09T15:46:24.0259635Z",
-      "missedCycles": 1
-    },
-    {
       "id": "5522095",
       "mtsn": "SHB7BLAG224284339",
       "lastLat": 41.14812,
@@ -4026,9 +4018,13 @@
     {
       "id": "5622282",
       "ignoredAt": "2026-12-09T19:18:15.604Z"
+    },
+    {
+      "id": "6381",
+      "ignoredAt": "2026-12-09T19:18:17.461Z"
     }
   ],
-  "timestamp": 1796843895604,
+  "timestamp": 1796843897461,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-09T19:18:15.604Z"
+  "lastModified": "2026-12-09T19:18:17.461Z"
 }
