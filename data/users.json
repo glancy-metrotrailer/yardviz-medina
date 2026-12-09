@@ -15,20 +15,6 @@
       "updatedBy": "glancy@metrotrl.com"
     },
     {
-      "createdAt": "2026-12-02T16:12:10.770Z",
-      "createdBy": "glancy@metrotrl.com",
-      "email": "anyland@metrotrailer.com",
-      "name": "Adam Nyland",
-      "role": "manager",
-      "yards": [
-        "medina",
-        "seville"
-      ],
-      "active": true,
-      "updatedAt": "2026-12-02T16:12:10.770Z",
-      "updatedBy": "glancy@metrotrl.com"
-    },
-    {
       "createdAt": "2026-12-09T13:14:58.939Z",
       "createdBy": "glancy@metrotrl.com",
       "email": "dbates@metrotrl.com",
