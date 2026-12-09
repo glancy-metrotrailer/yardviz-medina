@@ -1,20 +1,6 @@
 {
   "users": [
     {
-      "createdAt": "2026-12-02T16:15:19.302Z",
-      "createdBy": "glancy@metrotrl.com",
-      "email": "aharris@metrotrailer.com",
-      "name": "Adam Harris",
-      "role": "manager",
-      "yards": [
-        "medina",
-        "seville"
-      ],
-      "active": true,
-      "updatedAt": "2026-12-02T16:15:19.302Z",
-      "updatedBy": "glancy@metrotrl.com"
-    },
-    {
       "createdAt": "2026-12-09T13:15:48.638Z",
       "createdBy": "glancy@metrotrl.com",
       "email": "anyland@metrotrl.com",
