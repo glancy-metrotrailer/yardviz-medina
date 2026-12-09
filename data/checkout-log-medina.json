@@ -12,6 +12,16 @@
       "checkedOutBy": "glancy@metrotrl.com"
     },
     {
+      "id": "5314513",
+      "leftAt": "2026-12-09T13:30:57.2583383Z",
+      "lastLat": 41.14748,
+      "lastLng": -81.89813,
+      "customerName": "",
+      "onRent": false,
+      "loggedAt": "2026-12-09T19:17:36.881Z",
+      "checkedOutBy": "glancy@metrotrl.com"
+    },
+    {
       "id": "5522095",
       "leftAt": "2026-12-09T13:16:03.8490881Z",
       "lastLat": 41.14734,
@@ -279,5 +289,5 @@
       "loggedAt": "2026-12-01T14:56:03.445Z"
     }
   ],
-  "lastModified": "2026-12-09T19:17:34.816Z"
+  "lastModified": "2026-12-09T19:17:37.000Z"
 }
