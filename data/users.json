@@ -55,6 +55,20 @@
       "active": true,
       "updatedAt": "2026-12-09T13:08:39.593Z",
       "updatedBy": "glancy@metrotrl.com"
+    },
+    {
+      "createdAt": "2026-12-09T13:16:23.160Z",
+      "createdBy": "glancy@metrotrl.com",
+      "email": "mrudolph@metrotrl.com",
+      "name": "Mike Rudolph",
+      "role": "manager",
+      "yards": [
+        "medina",
+        "seville"
+      ],
+      "active": true,
+      "updatedAt": "2026-12-09T13:16:23.160Z",
+      "updatedBy": "glancy@metrotrl.com"
     }
   ]
 }
