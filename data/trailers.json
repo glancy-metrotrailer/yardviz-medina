@@ -2095,14 +2095,6 @@
       "lastLng": -81.89681,
       "lastSeen": "2026-12-10T08:31:01.6180027Z",
       "missedCycles": 1
-    },
-    {
-      "id": "T3343",
-      "mtsn": "SHB8AJBL235136914",
-      "lastLat": 41.14848,
-      "lastLng": -81.89734,
-      "lastSeen": "2026-12-10T13:00:57.0281752Z",
-      "missedCycles": 1
     }
   ],
   "departing": [],
@@ -4060,7 +4052,7 @@
       "ignoredAt": "2026-12-09T19:18:19.266Z"
     }
   ],
-  "timestamp": 1796908296076,
+  "timestamp": 1796908299303,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-10T13:11:36.076Z"
+  "lastModified": "2026-12-10T13:11:39.303Z"
 }
