@@ -2,6 +2,16 @@
   "yard": "seville",
   "log": [
     {
+      "id": "MTRZ450168",
+      "leftAt": "2026-12-09T21:16:05.9314885Z",
+      "lastLat": 41.03242,
+      "lastLng": -81.86766,
+      "customerName": "UPS",
+      "onRent": true,
+      "loggedAt": "2026-12-10T15:24:12.547Z",
+      "checkedOutBy": "glancy@metrotrl.com"
+    },
+    {
       "id": "7562",
       "leftAt": "2026-12-06T00:45:48.5298140Z",
       "lastLat": 41.03137,
@@ -12,5 +22,5 @@
       "checkedOutBy": "glancy@metrotrl.com"
     }
   ],
-  "lastModified": "2026-12-10T15:23:56.885Z"
+  "lastModified": "2026-12-10T15:24:12.709Z"
 }
