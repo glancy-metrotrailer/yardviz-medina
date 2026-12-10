@@ -1385,22 +1385,7 @@
       "customerName": ""
     }
   ],
-  "departed": [
-    {
-      "id": "5626031",
-      "mtsn": "SHB81JBL233518157",
-      "lastLat": 41.03273,
-      "lastLng": -81.86462,
-      "lastSeen": "2026-12-07T14:00:39.2387330Z",
-      "missedCycles": 1,
-      "fleetStatus": "",
-      "onRent": false,
-      "offRentStatus": "",
-      "reservedCustomerName": "",
-      "outOfServiceReason": "",
-      "customerName": ""
-    }
-  ],
+  "departed": [],
   "departing": [],
   "ignored": [
     {
@@ -2806,9 +2791,13 @@
     {
       "id": "5566",
       "ignoredAt": "2026-12-10T15:26:36.569Z"
+    },
+    {
+      "id": "5626031",
+      "ignoredAt": "2026-12-10T15:27:11.642Z"
     }
   ],
-  "timestamp": 1796916396569,
+  "timestamp": 1796916431642,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-10T15:26:36.569Z"
+  "lastModified": "2026-12-10T15:27:11.642Z"
 }
