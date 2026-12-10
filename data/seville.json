@@ -1415,20 +1415,6 @@
       "customerName": ""
     },
     {
-      "id": "T4352",
-      "mtsn": "SHB7BLAG222161024",
-      "lastLat": 41.03202,
-      "lastLng": -81.87195,
-      "lastSeen": "2026-12-08T21:30:47.9935864Z",
-      "missedCycles": 1,
-      "fleetStatus": "",
-      "onRent": false,
-      "offRentStatus": "",
-      "reservedCustomerName": "",
-      "outOfServiceReason": "",
-      "customerName": ""
-    },
-    {
       "id": "5566",
       "mtsn": "SHB7BLAG222160842",
       "lastLat": 41.03204,
@@ -2836,9 +2822,13 @@
     {
       "id": "7560",
       "ignoredAt": "2026-12-10T15:26:30.835Z"
+    },
+    {
+      "id": "T4352",
+      "ignoredAt": "2026-12-10T15:26:32.537Z"
     }
   ],
-  "timestamp": 1796916390835,
+  "timestamp": 1796916392537,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-10T15:26:30.835Z"
+  "lastModified": "2026-12-10T15:26:32.537Z"
 }
