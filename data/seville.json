@@ -1387,20 +1387,6 @@
   ],
   "departed": [
     {
-      "id": "533844",
-      "mtsn": "SHB8AJBL235034320",
-      "lastLat": 41.03215,
-      "lastLng": -81.86633,
-      "lastSeen": "2026-12-05T18:30:45.0791610Z",
-      "missedCycles": 1,
-      "fleetStatus": "Available",
-      "onRent": false,
-      "offRentStatus": "Available",
-      "reservedCustomerName": "",
-      "outOfServiceReason": "",
-      "customerName": ""
-    },
-    {
       "id": "7560",
       "mtsn": "SHB7BLAG222161272",
       "lastLat": 41.03202,
@@ -2856,9 +2842,13 @@
     {
       "id": "T1337",
       "ignoredAt": "2026-12-10T15:26:27.619Z"
+    },
+    {
+      "id": "533844",
+      "ignoredAt": "2026-12-10T15:26:29.291Z"
     }
   ],
-  "timestamp": 1796916387619,
+  "timestamp": 1796916389291,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-10T15:26:27.619Z"
+  "lastModified": "2026-12-10T15:26:29.291Z"
 }
