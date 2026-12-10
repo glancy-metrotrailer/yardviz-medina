@@ -1,6 +1,12 @@
 {
   "yard": "medina",
-  "trailers": [],
-  "timestamp": 1796322977140,
+  "trailers": [
+    {
+      "id": "MTRZ533540",
+      "lat": 41.14799,
+      "lng": -81.89836
+    }
+  ],
+  "timestamp": 1796923581327,
   "sentBy": "glancy@metrotrl.com"
 }
