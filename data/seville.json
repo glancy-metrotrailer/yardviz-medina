@@ -1399,20 +1399,6 @@
       "reservedCustomerName": "",
       "outOfServiceReason": "",
       "customerName": ""
-    },
-    {
-      "id": "5566",
-      "mtsn": "SHB7BLAG222160842",
-      "lastLat": 41.03204,
-      "lastLng": -81.87199,
-      "lastSeen": "2026-12-09T19:15:50.9790313Z",
-      "missedCycles": 1,
-      "fleetStatus": "On_x0020_Rent",
-      "onRent": true,
-      "offRentStatus": "Available",
-      "reservedCustomerName": "",
-      "outOfServiceReason": "",
-      "customerName": "Metro Trailer Leasing"
     }
   ],
   "departing": [],
@@ -2816,9 +2802,13 @@
     {
       "id": "5320387",
       "ignoredAt": "2026-12-10T15:26:34.505Z"
+    },
+    {
+      "id": "5566",
+      "ignoredAt": "2026-12-10T15:26:36.569Z"
     }
   ],
-  "timestamp": 1796916394505,
+  "timestamp": 1796916396569,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-10T15:26:34.505Z"
+  "lastModified": "2026-12-10T15:26:36.569Z"
 }
