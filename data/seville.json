@@ -1387,20 +1387,6 @@
   ],
   "departed": [
     {
-      "id": "282002",
-      "mtsn": "SHB8AJBL234327099",
-      "lastLat": 41.03276,
-      "lastLng": -81.86436,
-      "lastSeen": "2026-12-02T16:31:21.4926788Z",
-      "missedCycles": 1,
-      "fleetStatus": "On_x0020_Rent",
-      "onRent": true,
-      "offRentStatus": "Available",
-      "reservedCustomerName": "",
-      "outOfServiceReason": "",
-      "customerName": "Tempur Sealy"
-    },
-    {
       "id": "535972",
       "mtsn": "SHB8AJBL233922328",
       "lastLat": 41.032,
@@ -2926,9 +2912,13 @@
     {
       "id": "5627594",
       "ignoredAt": "2026-11-30T14:08:00.896Z"
+    },
+    {
+      "id": "282002",
+      "ignoredAt": "2026-12-10T15:24:17.943Z"
     }
   ],
-  "timestamp": 1796916251330,
+  "timestamp": 1796916257944,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-10T15:24:11.330Z"
+  "lastModified": "2026-12-10T15:24:17.944Z"
 }
