@@ -1387,20 +1387,6 @@
   ],
   "departed": [
     {
-      "id": "5320387",
-      "mtsn": "SHB7BLAG223578032",
-      "lastLat": 41.03276,
-      "lastLng": -81.86437,
-      "lastSeen": "2026-12-07T13:00:50.8678202Z",
-      "missedCycles": 1,
-      "fleetStatus": "On_x0020_Rent",
-      "onRent": true,
-      "offRentStatus": "Available",
-      "reservedCustomerName": "",
-      "outOfServiceReason": "",
-      "customerName": "A to Z Freight Solution, LLC"
-    },
-    {
       "id": "5626031",
       "mtsn": "SHB81JBL233518157",
       "lastLat": 41.03273,
@@ -2826,9 +2812,13 @@
     {
       "id": "T4352",
       "ignoredAt": "2026-12-10T15:26:32.537Z"
+    },
+    {
+      "id": "5320387",
+      "ignoredAt": "2026-12-10T15:26:34.505Z"
     }
   ],
-  "timestamp": 1796916392537,
+  "timestamp": 1796916394505,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-10T15:26:32.537Z"
+  "lastModified": "2026-12-10T15:26:34.505Z"
 }
