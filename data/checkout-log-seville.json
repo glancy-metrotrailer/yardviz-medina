@@ -1,0 +1,16 @@
+{
+  "yard": "seville",
+  "log": [
+    {
+      "id": "7562",
+      "leftAt": "2026-12-06T00:45:48.5298140Z",
+      "lastLat": 41.03137,
+      "lastLng": -81.86584,
+      "customerName": "BMW MANUFACTURING",
+      "onRent": true,
+      "loggedAt": "2026-12-10T15:23:56.771Z",
+      "checkedOutBy": "glancy@metrotrl.com"
+    }
+  ],
+  "lastModified": "2026-12-10T15:23:56.885Z"
+}
