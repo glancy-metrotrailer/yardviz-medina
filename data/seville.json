@@ -1415,20 +1415,6 @@
       "customerName": "Thomas Built Buses"
     },
     {
-      "id": "5308176",
-      "mtsn": "SHB81JBL233619645",
-      "lastLat": 41.03148,
-      "lastLng": -81.86569,
-      "lastSeen": "2026-12-05T18:45:41.0049396Z",
-      "missedCycles": 1,
-      "fleetStatus": "Available",
-      "onRent": false,
-      "offRentStatus": "Available",
-      "reservedCustomerName": "",
-      "outOfServiceReason": "",
-      "customerName": ""
-    },
-    {
       "id": "T1337",
       "mtsn": "SHB7BLAG222160815",
       "lastLat": 41.03144,
@@ -2876,9 +2862,13 @@
     {
       "id": "5621692",
       "ignoredAt": "2026-12-10T15:26:23.619Z"
+    },
+    {
+      "id": "5308176",
+      "ignoredAt": "2026-12-10T15:26:25.565Z"
     }
   ],
-  "timestamp": 1796916383619,
+  "timestamp": 1796916385565,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-10T15:26:23.619Z"
+  "lastModified": "2026-12-10T15:26:25.565Z"
 }
