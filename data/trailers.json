@@ -2069,16 +2069,7 @@
       "customerName": ""
     }
   ],
-  "departed": [
-    {
-      "id": "5316797",
-      "mtsn": "SHB7BLAG222773656",
-      "lastLat": 41.14806,
-      "lastLng": -81.89841,
-      "lastSeen": "2026-12-10T13:16:44.9909795Z",
-      "missedCycles": 1
-    }
-  ],
+  "departed": [],
   "departing": [],
   "ignored": [
     {
@@ -4038,7 +4029,7 @@
       "ignoredAt": "2026-12-10T13:11:43.951Z"
     }
   ],
-  "timestamp": 1796914498549,
+  "timestamp": 1796914507177,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-10T14:54:58.549Z"
+  "lastModified": "2026-12-10T14:55:07.177Z"
 }
