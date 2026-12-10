@@ -1539,20 +1539,6 @@
       "reservedCustomerName": "",
       "outOfServiceReason": "",
       "customerName": "Metro Trailer Leasing"
-    },
-    {
-      "id": "5627821",
-      "mtsn": "SHB7BLAG224284689",
-      "lastLat": 41.03132,
-      "lastLng": -81.86642,
-      "lastSeen": "2026-12-09T19:31:06.5382231Z",
-      "missedCycles": 1,
-      "fleetStatus": "On_x0020_Rent",
-      "onRent": true,
-      "offRentStatus": "Available",
-      "reservedCustomerName": "",
-      "outOfServiceReason": "",
-      "customerName": "Phoenix Cargo, LLC"
     }
   ],
   "departing": [],
@@ -2916,9 +2902,13 @@
     {
       "id": "282002",
       "ignoredAt": "2026-12-10T15:24:17.943Z"
+    },
+    {
+      "id": "5627821",
+      "ignoredAt": "2026-12-10T15:26:19.114Z"
     }
   ],
-  "timestamp": 1796916257944,
+  "timestamp": 1796916379114,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-10T15:24:17.944Z"
+  "lastModified": "2026-12-10T15:26:19.114Z"
 }
