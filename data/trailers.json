@@ -2035,16 +2035,7 @@
       "vin": "1UYFS24898A274904"
     }
   ],
-  "departed": [
-    {
-      "id": "5522122",
-      "mtsn": "SHB7BLAG222773782",
-      "lastLat": 41.14824,
-      "lastLng": -81.8984,
-      "lastSeen": "2026-12-10T16:31:00.5452968Z",
-      "missedCycles": 1
-    }
-  ],
+  "departed": [],
   "departing": [],
   "ignored": [
     {
@@ -4002,9 +3993,13 @@
     {
       "id": "5537",
       "ignoredAt": "2026-12-10T13:11:43.951Z"
+    },
+    {
+      "id": "5522122",
+      "ignoredAt": "2026-12-10T17:23:53.698Z"
     }
   ],
-  "timestamp": 1796923431829,
+  "timestamp": 1796923433698,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-10T17:23:51.829Z"
+  "lastModified": "2026-12-10T17:23:53.698Z"
 }
