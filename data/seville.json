@@ -1387,20 +1387,6 @@
   ],
   "departed": [
     {
-      "id": "5621692",
-      "mtsn": "SVE5CLAG222334441",
-      "lastLat": 41.03263,
-      "lastLng": -81.86427,
-      "lastSeen": "2026-12-04T11:45:44.1025705Z",
-      "missedCycles": 1,
-      "fleetStatus": "On_x0020_Rent",
-      "onRent": true,
-      "offRentStatus": "Available",
-      "reservedCustomerName": "",
-      "outOfServiceReason": "",
-      "customerName": "Frontline Express Inc. "
-    },
-    {
       "id": "533844",
       "mtsn": "SHB8AJBL235034320",
       "lastLat": 41.03215,
@@ -2886,9 +2872,13 @@
     {
       "id": "5306291",
       "ignoredAt": "2026-12-10T15:26:21.976Z"
+    },
+    {
+      "id": "5621692",
+      "ignoredAt": "2026-12-10T15:26:23.619Z"
     }
   ],
-  "timestamp": 1796916381976,
+  "timestamp": 1796916383619,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-10T15:26:21.976Z"
+  "lastModified": "2026-12-10T15:26:23.619Z"
 }
