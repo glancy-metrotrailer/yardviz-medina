@@ -1567,14 +1567,6 @@
       "lastLng": -81.89803,
       "lastSeen": "2026-12-11T17:45:47.1802261Z",
       "missedCycles": 1
-    },
-    {
-      "id": "5313020",
-      "mtsn": "SHB81JBL233821736",
-      "lastLat": 41.14813,
-      "lastLng": -81.89809,
-      "lastSeen": "2026-12-11T18:45:53.5966380Z",
-      "missedCycles": 1
     }
   ],
   "departing": [],
@@ -3542,9 +3534,13 @@
     {
       "id": "5308297",
       "ignoredAt": "2026-12-14T15:37:17.756Z"
+    },
+    {
+      "id": "5313020",
+      "ignoredAt": "2026-12-14T15:37:32.051Z"
     }
   ],
-  "timestamp": 1797262637756,
+  "timestamp": 1797262652051,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-14T15:37:17.756Z"
+  "lastModified": "2026-12-14T15:37:32.051Z"
 }
