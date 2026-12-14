@@ -2,6 +2,16 @@
   "yard": "medina",
   "log": [
     {
+      "id": "5323126",
+      "leftAt": "2026-12-11T20:15:53.2696570Z",
+      "lastLat": 41.14799,
+      "lastLng": -81.89834,
+      "customerName": "",
+      "onRent": false,
+      "loggedAt": "2026-12-14T15:35:48.957Z",
+      "checkedOutBy": "glancy@metrotrl.com"
+    },
+    {
       "id": "5316799",
       "leftAt": "2026-12-11T20:00:51.9138770Z",
       "lastLat": 41.14853,
@@ -549,5 +559,5 @@
       "loggedAt": "2026-12-01T14:56:03.445Z"
     }
   ],
-  "lastModified": "2026-12-14T15:35:45.739Z"
+  "lastModified": "2026-12-14T15:35:49.104Z"
 }
