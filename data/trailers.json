@@ -1545,14 +1545,6 @@
       "missedCycles": 1
     },
     {
-      "id": "5316796",
-      "mtsn": "SHB7BLAG222774507",
-      "lastLat": 41.14852,
-      "lastLng": -81.89861,
-      "lastSeen": "2026-12-11T15:30:51.1550262Z",
-      "missedCycles": 1
-    },
-    {
       "id": "5307119",
       "mtsn": "SHB7BLAG222161585",
       "lastLat": 41.14809,
@@ -3652,7 +3644,7 @@
       "ignoredAt": "2026-12-10T17:23:53.698Z"
     }
   ],
-  "timestamp": 1797262502412,
+  "timestamp": 1797262510431,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-14T15:35:02.412Z"
+  "lastModified": "2026-12-14T15:35:10.431Z"
 }
