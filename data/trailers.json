@@ -1585,14 +1585,6 @@
       "missedCycles": 1
     },
     {
-      "id": "5323126",
-      "mtsn": "SVE5CLAG221523139",
-      "lastLat": 41.14799,
-      "lastLng": -81.89834,
-      "lastSeen": "2026-12-11T20:15:53.2696570Z",
-      "missedCycles": 1
-    },
-    {
       "id": "5317015",
       "mtsn": "SVE5CLAG222130624",
       "lastLat": 41.14836,
@@ -3612,7 +3604,7 @@
       "ignoredAt": "2026-12-10T17:23:53.698Z"
     }
   ],
-  "timestamp": 1797262544275,
+  "timestamp": 1797262547741,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-14T15:35:44.275Z"
+  "lastModified": "2026-12-14T15:35:47.741Z"
 }
