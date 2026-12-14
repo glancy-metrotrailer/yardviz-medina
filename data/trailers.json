@@ -1623,14 +1623,6 @@
       "lastLng": -81.8976,
       "lastSeen": "2026-12-14T14:46:00.7722730Z",
       "missedCycles": 1
-    },
-    {
-      "id": "5322527",
-      "mtsn": "GXL5HLAG210275281",
-      "lastLat": 41.1475,
-      "lastLng": -81.89722,
-      "lastSeen": "2026-12-14T14:46:00.7722894Z",
-      "missedCycles": 1
     }
   ],
   "departing": [],
@@ -3596,7 +3588,7 @@
       "ignoredAt": "2026-12-10T17:23:53.698Z"
     }
   ],
-  "timestamp": 1797262551127,
+  "timestamp": 1797262600582,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-14T15:35:51.127Z"
+  "lastModified": "2026-12-14T15:36:40.582Z"
 }
