@@ -1639,14 +1639,6 @@
   ],
   "departed": [
     {
-      "id": "53A1803",
-      "mtsn": "SHB8AJBL241749143",
-      "lastLat": 41.1486,
-      "lastLng": -81.89735,
-      "lastSeen": "2026-12-15T18:16:04.6059201Z",
-      "missedCycles": 1
-    },
-    {
       "id": "49FB53",
       "mtsn": "SHB7BLAG222366722",
       "lastLat": 41.1481,
@@ -3678,7 +3670,7 @@
       "ignoredAt": "2026-12-15T15:56:51.941Z"
     }
   ],
-  "timestamp": 1797367888986,
+  "timestamp": 1797367891904,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-15T20:51:28.986Z"
+  "lastModified": "2026-12-15T20:51:31.904Z"
 }
