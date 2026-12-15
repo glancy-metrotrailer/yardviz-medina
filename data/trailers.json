@@ -1635,16 +1635,7 @@
       "vin": "1JJV532W16L015681"
     }
   ],
-  "departed": [
-    {
-      "id": "5521031",
-      "mtsn": "SHB7BLAG222773620",
-      "lastLat": 41.14811,
-      "lastLng": -81.89841,
-      "lastSeen": "2026-12-15T15:30:52.2045985Z",
-      "missedCycles": 1
-    }
-  ],
+  "departed": [],
   "departing": [],
   "ignored": [
     {
@@ -3646,9 +3637,13 @@
     {
       "id": "7570",
       "ignoredAt": "2026-12-14T15:38:21.032Z"
+    },
+    {
+      "id": "5521031",
+      "ignoredAt": "2026-12-15T15:56:51.941Z"
     }
   ],
-  "timestamp": 1797350204958,
+  "timestamp": 1797350211941,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-15T15:56:44.958Z"
+  "lastModified": "2026-12-15T15:56:51.941Z"
 }
