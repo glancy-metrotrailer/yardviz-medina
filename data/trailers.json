@@ -1525,14 +1525,6 @@
       "lastLng": -81.89835,
       "lastSeen": "2026-12-20T07:45:42.8537603Z",
       "missedCycles": 1
-    },
-    {
-      "id": "568527",
-      "mtsn": "SVE5DJBL232688752",
-      "lastLat": 41.149,
-      "lastLng": -81.89785,
-      "lastSeen": "2026-12-21T12:46:02.9101577Z",
-      "missedCycles": 1
     }
   ],
   "departing": [],
@@ -3550,7 +3542,7 @@
       "ignoredAt": "2026-12-17T13:13:00.419Z"
     }
   ],
-  "timestamp": 1797858418628,
+  "timestamp": 1797858423244,
   "lastUpdateSource": "skybitz-api",
-  "lastModified": "2026-12-21T13:06:58.628Z"
+  "lastModified": "2026-12-21T13:07:03.244Z"
 }
