@@ -1511,14 +1511,6 @@
       "missedCycles": 1
     },
     {
-      "id": "5316505",
-      "mtsn": "SHB8AJBL234124436",
-      "lastLat": 41.14822,
-      "lastLng": -81.89838,
-      "lastSeen": "2026-12-18T16:15:49.0781590Z",
-      "missedCycles": 1
-    },
-    {
       "id": "5324152",
       "mtsn": "SVE5CLAG223346001",
       "lastLat": 41.1481,
@@ -3582,7 +3574,7 @@
       "ignoredAt": "2026-12-17T13:13:00.419Z"
     }
   ],
-  "timestamp": 1797858408645,
+  "timestamp": 1797858411784,
   "lastUpdateSource": "skybitz-api",
-  "lastModified": "2026-12-21T13:06:48.645Z"
+  "lastModified": "2026-12-21T13:06:51.784Z"
 }
