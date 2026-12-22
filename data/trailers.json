@@ -1561,14 +1561,6 @@
       "lastLng": -81.89941,
       "lastSeen": "2026-12-21T22:16:06.7578180Z",
       "missedCycles": 1
-    },
-    {
-      "id": "5621931",
-      "mtsn": "GXL5ELAG201072856",
-      "lastLat": 41.14823,
-      "lastLng": -81.89851,
-      "lastSeen": "2026-12-21T22:16:06.7578365Z",
-      "missedCycles": 1
     }
   ],
   "departing": [],
@@ -3596,9 +3588,13 @@
     {
       "id": "5517050",
       "ignoredAt": "2026-12-21T13:39:19.361Z"
+    },
+    {
+      "id": "5621931",
+      "ignoredAt": "2026-12-22T12:56:47.021Z"
     }
   ],
-  "timestamp": 1797944205000,
+  "timestamp": 1797944207021,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-22T12:56:45.000Z"
+  "lastModified": "2026-12-22T12:56:47.021Z"
 }
