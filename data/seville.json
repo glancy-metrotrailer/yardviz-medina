@@ -1220,9 +1220,9 @@
       "batteryStatus": "OK",
       "arrivedAt": "2026-12-12T01:15:35.2831123Z",
       "timeOfObservation": "2026-12-26T01:18:58Z",
-      "checkedIn": false,
+      "checkedIn": true,
       "pickedUp": false,
-      "isNew": true,
+      "isNew": false,
       "fleetStatus": "Available",
       "onRent": false,
       "offRentStatus": "Available",
@@ -3684,7 +3684,7 @@
       "ignoredAt": "2026-12-10T15:27:11.642Z"
     }
   ],
-  "timestamp": 1798548756788,
+  "timestamp": 1798548978542,
   "lastUpdateSource": "fleet-status-single",
-  "lastModified": "2026-12-29T12:52:36.788Z"
+  "lastModified": "2026-12-29T12:56:18.542Z"
 }
